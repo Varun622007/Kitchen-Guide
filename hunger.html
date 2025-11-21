@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero Hunger – Kitchen Garden Guide</title>
+<style>
+/* --- General Body --- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F5F5DC;
+    color: #3E3E3E;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #6B8E23;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+header h1 { margin: 0; font-size: 2.2em; }
+header p { margin-top: 5px; font-size: 1em; font-weight: 300; }
+
+/* --- Navbar --- */
+nav {
+    background-color: #556B2F;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px;
+}
+
+nav a {
+    color: #F5F5DC;
+    text-decoration: none;
+    margin: 5px 15px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background-color: #6B8E23;
+    transform: scale(1.05);
+}
+
+/* --- Pages --- */
+.container {
+    width: 85%;
+    margin: auto;
+    padding: 15px 0;
+}
+
+.page {
+    display: none;
+    margin: 0;
+    padding: 0;
+}
+
+.page.active { display: block; }
+
+h1,h2,h3 { color: #3E3E3E; margin-top: 0; }
+
+/* --- Images and videos --- */
+.responsive-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.responsive-video {
+    width: 100%;
+    max-width: 560px;
+    height: 315px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+/* --- Buttons --- */
+button {
+    background-color: #8FBC8F;
+    border: none;
+    padding: 12px 25px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+button:hover { background-color: #6B8E23; }
+
+/* --- Donation Cards & checkboxes --- */
+.donation-option {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+.donation-card {
+    flex: 1 1 150px;
+    background: #CFE5D0;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.donation-card input[type="checkbox"]{
+    margin-right: 8px;
+    transform: scale(1.2);
+}
+.donation-card:hover {
+    transform: scale(1.03);
+    background: #A4C49E;
+}
+
+/* --- Review Boxes --- */
+.review-box {
+    background: #fff;
+    border-left: 5px solid #8FBC8F;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* --- Share Section --- */
+.share-section {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 2px solid #8FBC8F;
+}
+.share-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+.share-button {
+    flex: 1 1 120px;
+    background-color: #8FBC8F;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.share-button:hover { background-color: #6B8E23; }
+
+/* --- Lists --- */
+ul, ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+/* --- Responsive --- */
+@media(max-width:768px){
+    .container{ width:95%; }
+    nav a{ margin:5px; font-size:14px; }
+    button{ padding:10px 20px; }
+    .responsive-video{ height:200px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Zero Hunger – Kitchen Garden Guide</h1>
+    <p>Grow fresh food, fight hunger, and empower your community</p>
+</header>
+
+<nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('page2')">Kitchen Garden</a>
+    <a onclick="showPage('page3')">Get Started</a>
+    <a onclick="showPage('page4')">Plants List</a>
+    <a onclick="showPage('page5')">Maintenance</a>
+    <a onclick="showPage('page6')">Donate & Review</a>
+</nav>
+
+<!-- --- PAGE 1: Home --- -->
+<div id="home" class="page active">
+<div class="container">
+<h2>Welcome to Your Kitchen Garden Journey</h2>
+<p>SDG 2 – Zero Hunger aims to end hunger, achieve food security, and promote sustainable agriculture globally. Millions of people lack access to nutritious food. By creating your own kitchen garden, you contribute to healthier living, reduce reliance on store-bought produce, and even provide for neighbors in need.</p>
+<p>Kitchen gardens are small, personal gardens that empower families to grow their own vegetables, fruits, and herbs. They are a step towards food self-sufficiency, environmental sustainability, and community wellness.</p>
+<img class="responsive-img" src="https://cdn.mos.cms.futurecdn.net/sPRjWyjuZepuTGPn4MU7Dk.jpg" alt="Fresh kitchen garden vegetables" />
+<button onclick="showPage('page2')">Explore Kitchen Gardens</button>
+</div>
+</div>
+
+<!-- --- PAGE 2: Kitchen Garden --- -->
+<div id="page2" class="page">
+<div class="container">
+<h1>What is a Kitchen Garden?</h1>
+<p>A kitchen garden is a small, manageable garden near your home, designed to grow vegetables, fruits, and herbs for personal use. It reduces food costs, improves nutrition, and encourages sustainable living.</p>
+<h2>Key Components:</h2>
+<ul>
+<li>Sunlight: 4-6 hours minimum daily</li>
+<li>Water: Consistent but not excessive</li>
+<li>Soil: Well-drained and rich in organic matter</li>
+<li>Seeds & Seedlings: Choose based on climate and soil</li>
+<li>Compost & Fertilizers: For nutrient-rich soil</li>
+</ul>
+<h2>Health & Community Benefits:</h2>
+<ul>
+<li>Access to fresh, organic food</li>
+<li>Reduces exposure to chemical pesticides</li>
+<li>Teaches children the value of growing food</li>
+<li>Encourages community engagement through sharing produce</li>
+</ul>
+<h2>Environmental Benefits:</h2>
+<ul>
+<li>Improves local biodiversity</li>
+<li>Reduces carbon footprint by avoiding transport of produce</li>
+<li>Encourages composting and recycling of kitchen waste</li>
+</ul>
+<img class="responsive-img" src="https://images.squarespace-cdn.com/content/v1/58a8e19ca5790a1849e6c728/0d57b4f3-43c9-401c-85e6-f35376375428/Benefits-of-Food-Gardening-Infographic-NO-links-1000px.jpg?format=1000w" alt="Kitchen garden overview" />
+</div>
+</div>
+
+<!-- --- PAGE 3: Get Started --- -->
+<div id="page3" class="page">
+<div class="container">
+<h1>Start Your Kitchen Garden</h1>
+<h2>Step-by-Step Guide</h2>
+<ol>
+<li><b>Choose Your Space:</b> Balcony, terrace, backyard, or sunny spot. Ensure protection from strong wind.</li>
+<li><b>Select Containers:</b> Pots, raised beds, vertical gardens. Use recycled materials for sustainability.</li>
+<li><b>Pick Seeds or Seedlings:</b> Choose vegetables, herbs, and fruits suited to your climate and season.</li>
+<li><b>Prepare Soil:</b> Mix compost, vermicompost, and organic fertilizers to enrich soil.</li>
+<li><b>Planting:</b> Sow seeds at recommended depth. Maintain proper spacing for growth.</li>
+<li><b>Watering & Irrigation:</b> Water regularly; avoid waterlogging. Early morning watering is ideal.</li>
+<li><b>Mulching:</b> Helps retain moisture, reduce weeds, and regulate temperature.</li>
+<li><b>Track Growth:</b> Keep a garden journal, note watering, fertilizing, and harvest times.</li>
+<li><b>Tips & Mistakes:</b> Avoid overwatering, overcrowding plants, ignoring pests, and using chemical pesticides.</li>
+</ol>
+
+</div>
+</div>
+
+<!-- --- PAGE 4: Plants List --- -->
+<div id="page4" class="page">
+<div class="container">
+<h1>Plants You Can Grow</h1>
+<h2>Vegetables</h2>
+<ul>
+<li>Tomatoes – Full sun, well-drained soil. Companion: basil, marigold.<br><img class="responsive-img" src="https://tse1.mm.bing.net/th/id/OIP.wtzf9zMEkRCqvtF9T3U_KgHaDt?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Tomatoes" /></li>
+<li>Spinach – Partial shade, frequent watering.<br><img class="responsive-img" src="https://agrolearner.com/wp-content/uploads/2023/03/How-to-Grow-Spinach-in-South-Africa.jpg" alt="Spinach" /></li>
+<li>Beans – Full sun, climbers need support.<br><img class="responsive-img" src="https://images.unsplash.com/photo-1514913463578-26f6e4b48eae?auto=format&fit=crop&w=400&q=60" alt="Beans" /></li>
+<li>Potatoes – Deep soil, moderate sun.<br><img class="responsive-img" src="https://images.unsplash.com/photo-1582515073490-df0a979f9a63?auto=format&fit=crop&w=400&q=60" alt="Potatoes" /></li>
+</ul>
+
+<h2>Herbs</h2>
+<ul>
+<li>Mint – Partial sun, easy to grow in containers.<br><img class="responsive-img" src="https://images.unsplash.com/photo-1506801310323-534be5e7a35b?auto=format&fit=crop&w=400&q=60" alt="Mint" /></li>
+<li>Coriander – Full sun to partial shade. Regular harvest encourages growth.<br><img class="responsive-img" src="https://images.unsplash.com/photo-1573507881960-8741b18e76ca?auto=format&fit=crop&w=400&q=60" alt="Coriander" /></li>
+<li>Basil – Full sun, well-drained soil. Good companion for tomatoes.<br><img class="responsive-img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=60" alt="Basil" /></li>
+</ul>
+
+<h2>Fruits</h2>
+<ul>
+<li>Strawberries – Full sun, fertile soil. Harvest once red.<br><img class="responsive-img" src="https://images.unsplash.com/photo-1464965911861-746a04b4bca9?auto=format&fit=crop&w=400&q=60" alt="Strawberries" /></li>
+<li>Lemons – Full sun, citrus soil. Protect from frost.<br><img class="responsive-img" src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=60" alt="Lemons" /></li>
+</ul>
+</div>
+</div>
+
+<!-- --- PAGE 5: Maintenance --- -->
+<div id="page5" class="page">
+<div class="container">
+<h1>Maintenance & Care</h1>
+<h2>Daily Care</h2>
+<ul>
+<li>Check soil moisture; water only when dry</li>
+<li>Remove dead leaves and weeds to prevent disease</li>
+<li>Inspect plants for pests and use natural remedies like neem oil</li>
+<li>Prune to maintain plant shape and encourage growth</li>
+</ul>
+<h2>Weekly & Monthly Tasks</h2>
+<ul>
+<li>Fertilize with compost or organic fertilizers</li>
+<li>Rotate crops to maintain soil health</li>
+<li>Mulch to retain moisture and regulate temperature</li>
+<li>Check containers for drainage issues</li>
+</ul>
+<h2>Seasonal Tips</h2>
+<p>Adjust care according to season. In summer, water early to avoid evaporation. In winter, protect sensitive plants from frost and reduce watering.</p>
+<img class="responsive-img" src="https://musthavemaintenance.com.au/wp-content/uploads/Tools-for-gardeb-maintenance.jpg" alt="Garden maintenance" />
+</div>
+</div>
+
+<!-- --- PAGE 6: Donate, Review & Share --- -->
+<div id="page6" class="page">
+<div class="container">
+<h1>Donate, Review & Share</h1>
+<h2>💛 Support Zero Hunger</h2>
+<p>Your contribution helps plant community gardens, provide seeds, and empower local families to grow their own food. Every donation makes a real impact. You can donate seeds, money, or both together!</p>
+
+<h3>Select Your Donation:</h3>
+<div class="donation-option">
+    <label class="donation-card">
+        <input type="checkbox" id="donateSeeds" /> Donate Seeds 🌱
+    </label>
+    <label class="donation-card">
+        <input type="checkbox" id="donateMoney" /> Monetary Support 💛
+    </label>
+</div>
+<br>
+<button onclick="submitDonation()">Submit Donation</button>
+
+<hr>
+
+<h2>⭐ Leave a Review</h2>
+<form id="reviewForm">
+<label>Name:</label><br>
+<input type="text" id="name" required><br><br>
+<label>Review:</label><br>
+<textarea id="review" required></textarea><br><br>
+<button type="submit">Submit Review</button>
+</form>
+
+<h2>📣 User Reviews</h2>
+<div id="reviewList"></div>
+
+<div class="share-section">
+<h2>🔗 Share This Webpage</h2>
+<p>Spread the word! Share this guide with friends, family, and your community to support Zero Hunger and promote kitchen gardening.</p>
+<div class="share-buttons">
+<a class="share-button" href="#" id="shareTwitter" target="_blank">Twitter</a>
+<a class="share-button" href="#" id="shareFacebook" target="_blank">Facebook</a>
+<a class="share-button" href="#" id="shareLinkedIn" target="_blank">LinkedIn</a>
+<a class="share-button" href="#" id="shareEmail" target="_blank">Email</a>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function showPage(pageId){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+}
+
+// Donation function
+function submitDonation(){
+    const seeds=document.getElementById('donateSeeds').checked;
+    const money=document.getElementById('donateMoney').checked;
+    let message="";
+    if(seeds && money){
+        message="Thank you for donating seeds and supporting with money! 🌱💛";
+    } else if(seeds){
+        message="Thank you for donating seeds! 🌱";
+    } else if(money){
+        message="Thank you for your monetary support! 💛";
+    } else {
+        alert("Please select at least one donation option.");
+        return;
+    }
+    alert(message);
+}
+
+// Reviews
+document.getElementById('reviewForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const name=document.getElementById('name').value.trim();
+    const review=document.getElementById('review').value.trim();
+    if(name && review){
+        const reviewBox=document.createElement('div');
+        reviewBox.className='review-box';
+        reviewBox.innerHTML=`<h3>${name}</h3><p>${review}</p>`;
+        document.getElementById('reviewList').appendChild(reviewBox);
+        this.reset();
+    } else alert('Please enter both name and review.');
+});
+
+// Share
+const pageUrl=encodeURIComponent(window.location.href);
+const shareText=encodeURIComponent("Check out this amazing Kitchen Garden Guide to support Zero Hunger!");
+document.getElementById('shareTwitter').href=`https://twitter.com/intent/tweet?url=${pageUrl}&text=${shareText}`;
+document.getElementById('shareFacebook').href=`https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
+document.getElementById('shareLinkedIn').href=`https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
+document.getElementById('shareEmail').href=`mailto:?subject=${encodeURIComponent("Kitchen Garden Guide - Zero Hunger")}&body=${shareText}%0A${pageUrl}`;
+</script>
+
+</body>
+</html>
